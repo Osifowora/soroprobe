@@ -45,18 +45,22 @@ cover: ## Run tests and open a coverage report
 fmt: ## Format all Go source
 	$(GO) fmt ./...
 
+## Run Go's static analysis after making changes and before submitting them.
 .PHONY: vet
 vet: ## Run go vet
 	$(GO) vet ./...
 
+## Run golangci-lint after making changes and before submitting or merging them.
 .PHONY: lint
 lint: ## Run golangci-lint (pinned to the version CI uses)
 	$(GOLANGCI_LINT) run --timeout=5m ./...
 
+## Synchronize go.mod and go.sum after dependency changes and before committing.
 .PHONY: tidy
 tidy: ## Tidy go.mod and go.sum
 	$(GO) mod tidy
 
+## Run the standard pre-submit validation and regenerate man pages before submitting changes.
 .PHONY: check
 check: fmt vet test man ## Format, vet, test, and regenerate man pages
 
